@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import org.fossify.commons.compose.extensions.MyDevices
 import org.fossify.commons.compose.lists.SimpleColumnScaffold
+import org.fossify.commons.compose.settings.RosenwegAbschnitt
 import org.fossify.commons.compose.settings.SettingsGroup
 import org.fossify.commons.compose.settings.SettingsHorizontalDivider
 import org.fossify.commons.compose.settings.SettingsPreferenceComponent
@@ -34,21 +35,17 @@ internal fun SettingsScreen(
     onShowFileLocationsChange: (Boolean) -> Unit,
     customizeColors: () -> Unit,
     goBack: () -> Unit,
-    nachUpdatesSuchen: () -> Unit = {},
+    ueber: () -> Unit = {},
 ) {
     SimpleColumnScaffold(title = stringResource(id = org.fossify.commons.R.string.settings), goBack = goBack) {
+        // Rosenweg: gemeinsamer Abschnitt (Konto und Nextcloud, Updates, Ueber) ganz oben
+        RosenwegAbschnitt(onUeber = ueber)
         SettingsGroup(title = {
             SettingsTitleTextComponent(text = stringResource(id = org.fossify.commons.R.string.color_customization))
         }) {
             SettingsPreferenceComponent(
                 label = stringResource(id = org.fossify.commons.R.string.customize_colors),
                 doOnPreferenceClick = customizeColors,
-            )
-            // Rosenweg Updater: sofort pruefen (RosenwegUpdater.jetztPruefen)
-            SettingsPreferenceComponent(
-                label = stringResource(id = ch.rosenweg4303.updater.R.string.rosenweg_nach_updates_suchen),
-                value = stringResource(id = ch.rosenweg4303.updater.R.string.rosenweg_nach_updates_suchen_text),
-                doOnPreferenceClick = nachUpdatesSuchen,
             )
         }
 

@@ -11,6 +11,7 @@ import org.fossify.commons.activities.BaseComposeActivity
 import org.fossify.commons.compose.extensions.enableEdgeToEdgeSimple
 import org.fossify.commons.helpers.isTiramisuPlus
 import org.fossify.documents.extensions.config
+import org.fossify.documents.extensions.launchAbout
 import org.fossify.documents.extensions.launchChangeAppLanguageIntent
 import org.fossify.documents.extensions.startCustomizationActivity
 import org.fossify.documents.ui.screens.SettingsScreen
@@ -50,7 +51,7 @@ class SettingsActivity : BaseComposeActivity() {
                 }
 
                 SettingsScreen(
-                    nachUpdatesSuchen = { ch.rosenweg4303.updater.RosenwegUpdater.jetztPruefen(this) },
+                    ueber = { launchAbout() },
                     displayLanguage = displayLanguage,
                     isUseEnglishEnabled = isUseEnglishEnabled,
                     isUseEnglishChecked = useEnglishFlow,
