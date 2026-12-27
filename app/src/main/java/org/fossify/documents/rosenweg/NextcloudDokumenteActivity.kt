@@ -41,7 +41,7 @@ class NextcloudDokumenteActivity : Activity() {
     companion object {
         private const val APP = "Rosenweg Dokumente (Android)"
         private const val PFAD = "pfad"
-        const val BESCHREIBUNG = "Deine Dokumente aus der Rosenweg-Nextcloud lesen: PDF, Word (DOCX), Text, " +
+        const val BESCHREIBUNG = "Ihre Dokumente aus der Rosenweg-Nextcloud lesen: PDF, Word (DOCX), Text, " +
             "Markdown, CSV. Bearbeitet wird in der Nextcloud (Euro-Office)."
     }
 
@@ -127,8 +127,8 @@ class NextcloudDokumenteActivity : Activity() {
     private fun nichtAngemeldet(fehler: String? = null) {
         titel.text = "Rosenweg-Nextcloud"
         meldung.text = if (fehler != null) "Die Verbindung zur Rosenweg-Nextcloud hat nicht geklappt: $fehler"
-            else "Nicht angemeldet. Melde dich an (Rosenweg-Karte oder Rosenweg-Konto), " +
-                "dann siehst du hier deine Dokumente."
+            else "Nicht angemeldet. Melden Sie sich an (Rosenweg-Karte oder Rosenweg-Konto), " +
+                "dann sehen Sie hier Ihre Dokumente."
         liste.removeAllViews()
         liste.addView(Button(this).apply {
             text = if (fehler != null) "Nochmal versuchen" else "Anmelden"
